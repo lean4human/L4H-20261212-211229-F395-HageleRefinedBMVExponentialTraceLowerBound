@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-211229-F395-HageleRefinedBMVExponentialTraceLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge1$ and $n,m\\ge0$ be integers, and let $\\alpha,\\beta\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{n,m}$ be all ordered words with $n$ first letters and $m$ second letters, and write $w(X,Y)$ for their ordered matrix product. Put\n$$\nA_{n,m}(X,Y)=\\binom{n+m}{m}^{-1}\\sum_{w\\in\\mathcal W_{n,m}}\\operatorname{Tr}(w(X,Y))\n$$\nDoes the following inequality hold for every such choice?\n$$\nA_{n,m}(e^\\alpha,e^\\beta)\\ge\\operatorname{Tr}e^{n\\alpha+m\\beta}\n$$\nHere $e^X$ is the matrix exponential. A missing letter is allowed, and the empty word is the identity matrix.\n\nThe trace is the ordinary, unnormalized matrix trace. Reversing a word takes the adjoint of its product and permutes the set of words. Thus the average trace is real, as is the trace of the exponential of the Hermitian matrix $n\\alpha+m\\beta$.\n\nHägele proposed the refinement recorded as Problem 40 in the Open Quantum Problems collection. Its exponential lower bound recovers the Golden–Thompson inequality at $n=m=1$ and gives a quantitative lower bound on the normalized coefficients of the Bessis–Moussa–Villani trace polynomial. The paper proves the bound when $\\min(n,m)\\le 2$ in any dimension, when $d\\le 2$ for all multiplicities, and when $d=3$ and $n+m\\le 7$. A proof for the full range or a counterexample would settle the question.",
+          "title": "Hägele’s refined Bessis–Moussa–Villani exponential trace lower bound",
+          "value": "It asks for a quantitative bound uniform in dimension and both multiplicities on the average trace of ordered words in two matrix exponentials. It extends the Golden–Thompson case and provides a lower bound on the corresponding coefficients of the Bessis–Moussa–Villani trace polynomial after normalization."
+        },
+        "zh": {
+          "statement": "设 $d\\ge1$、$n,m\\ge0$ 为整数，$\\alpha,\\beta\\in M_d(\\mathbb C)$ 为厄米矩阵。令 $\\mathcal W_{n,m}$ 为含有 $n$ 个第一种字母与 $m$ 个第二种字母的全部有序字，$w(X,Y)$ 表示按字母顺序相乘所得的矩阵，并记\n$$\nA_{n,m}(X,Y)=\\binom{n+m}{m}^{-1}\\sum_{w\\in\\mathcal W_{n,m}}\\operatorname{Tr}(w(X,Y))\n$$\n对所有上述参数和矩阵，下式是否成立？\n$$\nA_{n,m}(e^\\alpha,e^\\beta)\\ge\\operatorname{Tr}e^{n\\alpha+m\\beta}\n$$\n其中 $e^X$ 为矩阵指数。允许某种字母不出现，空字的乘积取单位矩阵。\n\n这里的迹是通常的矩阵迹。倒转一个字会把对应的矩阵乘积变为其共轭转置，并置换字的集合，所以平均迹为实数。厄米矩阵 $n\\alpha+m\\beta$ 的指数的迹也是实数。\n\nHägele 提出的精细猜想列为开放量子问题集第 40 题。这里的指数下界在 $n=m=1$ 时就是 Golden–Thompson 不等式，也为 Bessis–Moussa–Villani 迹多项式中作为系数出现的有序字迹和给出定量下界。论文证明了三类情形，即任意维数下的 $\\min(n,m)\\le 2$，任意重数下的 $d\\le 2$，以及 $d=3$ 且 $n+m\\le 7$。完整范围的证明或一个反例均可回答本题。",
+          "title": "Hägele 的精细 Bessis–Moussa–Villani 指数迹下界",
+          "value": "本题要求给出对维数和两种重数统一成立的定量下界，控制两个矩阵指数的全部有序字的平均迹。它推广了 Golden–Thompson 情形，并为 Bessis–Moussa–Villani 迹多项式的相应归一化系数提供下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "Page 2, Section One, the left side of Equation One and the separately displayed exponential lower bound.",
+        "path": "README.md",
+        "prior_credit": "Daniel Hägele proposed the refinement listed as Problem Forty of the Open Quantum Problems collection. Theorem One proves the paper’s stated low-multiplicity and low-dimensional cases. Lemma Two derives the exponential lower bound from the stronger product comparison at the applicable multiplicities.",
+        "revision": "32109388a7dd08a8171e83dc37d573bc6ce05063",
+        "sha256": "136ef2227c4c2047299de2bdd88ec406fe5d0234b5254bf0e74e301690122c8e"
+      },
+      "state": "preparing",
+      "target_digest": "1da2a6c70a00bd74c85654a339bb6b1ab7d6be39b87c04fe88ac350b16d50ec8"
+    }
+  }
 }
