@@ -24,6 +24,30 @@
           "value": "本题要求给出对维数和两种重数统一成立的定量下界，控制两个矩阵指数的全部有序字的平均迹。它推广了 Golden–Thompson 情形，并为 Bessis–Moussa–Villani 迹多项式的相应归一化系数提供下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Either or both counts may vanish. The empty word and the exponential of zero are the identity. The paper also includes equality in dimension one.",
+        "correspondence": {
+          "conclusion": "The normalized word trace is at least the trace of the exponential of the sum of the exponents weighted by their multiplicities.",
+          "correspondence": "Both traces being compared are real. Multiplication by the positive binomial word count gives exactly the orientation of the Lean comparison.",
+          "definitions": "Take the two matrix exponentials as letters, evaluate each ordered word in letter order, and use the ordinary trace with binomial normalization.",
+          "hypotheses": "The dimension is a positive integer, the two counts are nonnegative integers, and the two same-size complex exponents are Hermitian.",
+          "reviewer": "site-review-aFDJjwA9NwdP_3poh21mfoki5uRlDQj3sg4er-8S8z4",
+          "scope": "The target is the full exponential bound isolated by Hägele. Theorem One proves limited ranges, and Lemma Two gives a sufficient product comparison.",
+          "source_statement": "On page two, Section One, Daniel Hägele restates the lower half of Equation One as a separate open exponential trace bound."
+        },
+        "dependencies": "The file imports Mathlib and defines the ordered words, word evaluation, trace sum, and entrywise series for the matrix exponential.",
+        "domains": "The finite index type represents any positive dimension. Both natural counts vary independently and both common-size complex matrices are Hermitian.",
+        "evidence": {
+          "audit_sha256": "6c57dde8784e36ad1a811bbd33c9985bb36a4ee746fa4d2737149d8c70b8c198",
+          "owner_pull_request": 1,
+          "proposal_sha256": "67261d172b39d13aa5b8c26e2f2a109f73404118fe01e563d1c673e4fe54cc24"
+        },
+        "nonvacuity": "Zero matrices satisfy the Hermitian hypotheses for every allowed dimension and pair of counts. Noncommuting examples are allowed in dimensions of at least two.",
+        "preparer": "site-publication-32109388a7dd08a8171e83dc37d573bc6ce05063",
+        "reviewer": "site-review-aFDJjwA9NwdP_3poh21mfoki5uRlDQj3sg4er-8S8z4",
+        "source_sha256": "136ef2227c4c2047299de2bdd88ec406fe5d0234b5254bf0e74e301690122c8e",
+        "target_digest": "1da2a6c70a00bd74c85654a339bb6b1ab7d6be39b87c04fe88ac350b16d50ec8"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "32109388a7dd08a8171e83dc37d573bc6ce05063",
         "sha256": "136ef2227c4c2047299de2bdd88ec406fe5d0234b5254bf0e74e301690122c8e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1da2a6c70a00bd74c85654a339bb6b1ab7d6be39b87c04fe88ac350b16d50ec8"
     }
   }
