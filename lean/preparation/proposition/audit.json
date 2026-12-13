@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included and dimension zero is excluded. Both multiplicities may be zero independently.",
+      "clause": "domains-and-assumptions",
+      "conclusion": "Every admitted choice is subject to the same exponential trace inequality, including the choices with unequal counts.",
+      "definitions": "Square complex matrices indexed by two copies of Fin d have exactly the required common size.",
+      "dependencies": "Mathlib supplies the finite index type, complex square matrices, and the predicate for equality with the conjugate transpose.",
+      "hypotheses": "The dimension is positive and both inputs satisfy IsHermitian. Natural numbers admit every nonnegative multiplicity.",
+      "nonvacuity": "Taking both matrices equal to zero satisfies both Hermitian hypotheses in each positive dimension and at every choice of counts.",
+      "quantifiers": "The dimension, both multiplicities, and both matrices are universally quantified before the hypotheses.",
+      "scope_and_credit": "Hägele quantifies over any size before Equation One and includes nonnegative counts in Theorem One and its proof on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero count leaves one word of the other letter. Both counts zero give exactly one empty word, evaluated as the identity.",
+      "clause": "ordered-words-and-product",
+      "conclusion": "The branches are disjoint by their first letters, and evaluation multiplies the factors in the same order as the word.",
+      "definitions": "True marks the first letter and false the second. Each recursive branch fixes the first letter and exhaustively enumerates the remainder.",
+      "dependencies": "These definitions use list maps and concatenation, matrix multiplication, and the identity on the finite complex index set.",
+      "hypotheses": "The definitions require matching dimensions for multiplication. The target takes as letters the exponentials of the two Hermitian inputs.",
+      "nonvacuity": "One copy of each letter yields both orders, including when both orders happen to evaluate to the same matrix.",
+      "quantifiers": "Enumeration works for every pair of natural counts, and evaluation works for all words and every common-size pair of matrices.",
+      "scope_and_credit": "Hägele defines the sum of all ordered words on page two. The Boolean labels remain distinct when their matrix values coincide.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either zero multiplicity makes the binomial coefficient one, including the case where the whole word is empty.",
+      "clause": "normalized-trace-average",
+      "conclusion": "Taking real parts distributes over the sum. Clearing the positive denominator converts the source mean to the Lean comparison with the sum.",
+      "definitions": "The ordinary matrix traces are summed over all words. The binomial coefficient counts choices of the positions of the second letter.",
+      "dependencies": "The correspondence uses the natural binomial coefficient, the ordinary matrix trace, and additivity of the complex real part.",
+      "hypotheses": "The binomial count is positive because the second count is at most the total. The target makes the average trace real.",
+      "nonvacuity": "At one copy of each letter the word count is two, so both possible orders carry their proper weight in the arithmetic mean.",
+      "quantifiers": "The word sum and its normalization apply at all independently chosen pairs of nonnegative multiplicities.",
+      "scope_and_credit": "The reciprocal of the binomial count is the normalization immediately before Equation One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponential of zero is the identity. With exactly one zero count the unique word is a power of one exponential and gives equality.",
+      "clause": "matrix-exponential-and-empty-word",
+      "conclusion": "The series gives the ordinary matrix exponential and the empty word gives the matrix identity as stipulated in the manuscript.",
+      "definitions": "The entrywise series sums the matrix powers divided by factorials. A factorial scalar majorant gives absolute convergence in finite dimension.",
+      "dependencies": "Mathlib provides finite complex matrix powers, factorials, division in the complex field, and the infinite sum.",
+      "hypotheses": "The exponential needs no extra analytic hypothesis on finite complex matrices. The target has Hermitian inputs and thus a Hermitian combined exponent.",
+      "nonvacuity": "Zero and singular Hermitian matrices are admitted as exponents. The zeroth series term always contributes the identity.",
+      "quantifiers": "The exponential is defined for each square complex matrix in the chosen finite dimension and evaluation is defined for every word.",
+      "scope_and_credit": "The abstract and page two use the matrix exponential. Page eight asserts equality when either multiplicity vanishes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is fixed by reversal and has real trace equal to the dimension. A word of only one kind is also fixed by reversal.",
+      "clause": "real-valued-comparison",
+      "conclusion": "Reversal permutes the words and conjugates their traces. On the other side, the exponential of a Hermitian matrix has real trace.",
+      "definitions": "The average of the ordinary traces is real and the trace of the single combined exponential is real. Lean projects both to their real values.",
+      "dependencies": "The correspondence uses the adjoint of a product, conjugation of matrix trace under adjoint, and additivity of the real part.",
+      "hypotheses": "The factors are Hermitian exponentials, and the weights in the combined exponent are real integers. These facts justify the real comparison.",
+      "nonvacuity": "Noncommuting Hermitian inputs are allowed. Pairing each word with its reversal does not require that individual word traces be real.",
+      "quantifiers": "Reality holds for each admitted pair of Hermitian exponents and for every pair of multiplicities.",
+      "scope_and_credit": "The frozen manuscript makes explicit the reality used in Hägele’s comparison of exponential traces on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both counts vanish each side is the dimension. When just one vanishes the single remaining word agrees with the weighted exponential.",
+      "clause": "universal-lower-bound",
+      "conclusion": "Lean places the combined exponential trace on the smaller side after multiplying it by the positive binomial count. The sum of word traces is the larger side.",
+      "definitions": "The smaller side uses the trace of one exponential of the weighted sum. The natural numbers cast to complex scalars give the prescribed real integer weights.",
+      "dependencies": "The four helpers in the frozen file and Mathlib suffice to state the target. The product comparison and its implication furnish no premise of the target.",
+      "hypotheses": "The original hypotheses impose no commutation or fixed counts and require only Hermitian exponents of the common positive dimension.",
+      "nonvacuity": "The hypotheses admit zero exponents in every positive dimension and noncommuting Hermitian exponents in dimensions of at least two.",
+      "quantifiers": "The inequality covers every positive dimension, both independently varying nonnegative counts, and every pair of same-size complex Hermitian exponents.",
+      "scope_and_credit": "Hägele isolates this lower bound on page two and proves only the subranges in Theorem One. Cha and Lee’s counterexamples concern the upper inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67261d172b39d13aa5b8c26e2f2a109f73404118fe01e563d1c673e4fe54cc24",
+  "repository": "lean4human/L4H-20261212-211229-F395-HageleRefinedBMVExponentialTraceLowerBound",
+  "reviewer_operation": "site-review-aFDJjwA9NwdP_3poh21mfoki5uRlDQj3sg4er-8S8z4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hägele explicitly isolates the exponential lower bound on page two. The preceding word sum and its binomial normalization, the Hermitian inputs of arbitrary positive dimension, and all nonnegative pairs of multiplicities appear in the frozen target. Theorem One and its proof on page eight confirm the zero-count boundary. The related product comparison and the upper inequality have their own source positions and do not change this obligation.",
+  "source_digest": "136ef2227c4c2047299de2bdd88ec406fe5d0234b5254bf0e74e301690122c8e",
+  "target_id": "proposition"
+}

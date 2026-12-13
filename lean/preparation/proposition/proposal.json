@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The dimension is a positive integer. Both multiplicities are nonnegative integers. Both matrices are complex Hermitian and have the same size.",
+      "id": "domains-and-assumptions",
+      "lean_fragment": "  ∀ (d n m : ℕ) (α β : Matrix (Fin d) (Fin d) ℂ),\n    0 < d → α.IsHermitian → β.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{n,m}$ be all ordered words with $n$ first letters and $m$ second letters, and write $w(X,Y)$ for their ordered matrix product. Put",
+      "id": "ordered-words-and-product",
+      "lean_fragment": "def hageleBMVWords : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hageleBMVWords 0 b).map (false :: ·)\n  | a + 1, 0 => (hageleBMVWords a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n      (hageleBMVWords a (b + 1)).map (true :: ·) ++\n        (hageleBMVWords (a + 1) b).map (false :: ·)\n\n/-- Evaluate a word from left to right, with the identity for the empty word. -/\nnoncomputable def hageleBMVEval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hageleBMVEval A B w\n  | false :: w => B * hageleBMVEval A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_{n,m}(X,Y)=\\binom{n+m}{m}^{-1}\\sum_{w\\in\\mathcal W_{n,m}}\\operatorname{Tr}(w(X,Y))\n$$",
+      "id": "normalized-trace-average",
+      "lean_fragment": "noncomputable def hageleBMVTraceSum {d : ℕ}\n    (n m : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((hageleBMVWords n m).map fun w =>\n    (Matrix.trace (hageleBMVEval A B w)).re).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $e^X$ is the matrix exponential. A missing letter is allowed, and the empty word is the identity matrix.",
+      "id": "matrix-exponential-and-empty-word",
+      "lean_fragment": "noncomputable def hageleBMVEval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hageleBMVEval A B w\n  | false :: w => B * hageleBMVEval A B w\n\n/-- The sum of the real traces of the words with n copies of A and m copies of B. -/\nnoncomputable def hageleBMVTraceSum {d : ℕ}\n    (n m : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((hageleBMVWords n m).map fun w =>\n    (Matrix.trace (hageleBMVEval A B w)).re).sum\n\n/-- The matrix exponential by the entrywise absolutely convergent power series. -/\nnoncomputable def hageleBMVExp {d : ℕ} (X : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  fun i j => ∑' k : ℕ, (X ^ k) i j / (Nat.factorial k : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace is the ordinary, unnormalized matrix trace. Reversing a word takes the adjoint of its product and permutes the set of words. Thus the average trace is real, as is the trace of the exponential of the Hermitian matrix $n\\alpha+m\\beta$.",
+      "id": "real-valued-comparison",
+      "lean_fragment": "      (Nat.choose (n + m) m : ℝ) *\n        (Matrix.trace (hageleBMVExp ((n : ℂ) • α + (m : ℂ) • β))).re ≤\n          hageleBMVTraceSum n m (hageleBMVExp α) (hageleBMVExp β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every such choice?\n$$\nA_{n,m}(e^\\alpha,e^\\beta)\\ge\\operatorname{Tr}e^{n\\alpha+m\\beta}\n$$",
+      "id": "universal-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d n m : ℕ) (α β : Matrix (Fin d) (Fin d) ℂ),\n    0 < d → α.IsHermitian → β.IsHermitian →\n      (Nat.choose (n + m) m : ℝ) *\n        (Matrix.trace (hageleBMVExp ((n : ℂ) • α + (m : ℂ) • β))).re ≤\n          hageleBMVTraceSum n m (hageleBMVExp α) (hageleBMVExp β)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-32109388a7dd08a8171e83dc37d573bc6ce05063",
+  "reading": {
+    "en": {
+      "contribution": "The formalization treats the two multiplicities as independent nonnegative integers and includes every ordered word in the trace average. It expresses the lower bound as a real inequality after multiplication by the positive word count.",
+      "credit": "Daniel Hägele proposed the refinement recorded as Problem Forty of the Open Quantum Problems collection and explicitly isolated the exponential lower bound. He proves the stated low-multiplicity and low-dimensional ranges and gives a sufficient stronger product comparison.",
+      "motivation": "A uniform lower bound gives quantitative control of the normalized coefficients of the Bessis–Moussa–Villani trace polynomial for two matrix exponentials. When each letter occurs once, the bound is the Golden–Thompson inequality.",
+      "statement": "Let $d\\ge1$ and $n,m\\ge0$ be integers, and let $\\alpha,\\beta\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{n,m}$ be all ordered words with $n$ first letters and $m$ second letters, and write $w(X,Y)$ for their ordered matrix product. Put\n$$\nA_{n,m}(X,Y)=\\binom{n+m}{m}^{-1}\\sum_{w\\in\\mathcal W_{n,m}}\\operatorname{Tr}(w(X,Y))\n$$\nDoes the following inequality hold for every such choice?\n$$\nA_{n,m}(e^\\alpha,e^\\beta)\\ge\\operatorname{Tr}e^{n\\alpha+m\\beta}\n$$\nHere $e^X$ is the matrix exponential. A missing letter is allowed, and the empty word is the identity matrix.\n\nThe trace is the ordinary, unnormalized matrix trace. Reversing a word takes the adjoint of its product and permutes the set of words. Thus the average trace is real, as is the trace of the exponential of the Hermitian matrix $n\\alpha+m\\beta$.\n\nHägele proposed the refinement recorded as Problem 40 in the Open Quantum Problems collection. Its exponential lower bound recovers the Golden–Thompson inequality at $n=m=1$ and gives a quantitative lower bound on the normalized coefficients of the Bessis–Moussa–Villani trace polynomial. The paper proves the bound when $\\min(n,m)\\le 2$ in any dimension, when $d\\le 2$ for all multiplicities, and when $d=3$ and $n+m\\le 7$. A proof for the full range or a counterexample would settle the question.",
+      "title": "Hägele’s refined Bessis–Moussa–Villani exponential trace lower bound"
+    },
+    "zh": {
+      "contribution": "形式化允许两种字母各取任意非负重数，枚举全部有序字并使用通常矩阵迹。平均迹为实数，乘以正的字数便可把同一下界写成实数不等式。",
+      "credit": "丹尼尔·赫格勒提出开放量子问题集第四十题所列的精细猜想，并在预印本中单列指数迹下界。他证明了文中列出的低重数及低维情形，并说明较强的乘积迹比较在适用范围内可以推出该下界。",
+      "motivation": "本题要求为两个矩阵指数所形成的贝西斯、穆萨和维拉尼迹多项式的归一化系数给出统一的定量下界。两种字母各出现一次时，下界就是戈尔登与汤普森不等式。",
+      "statement": "设 $d\\ge1$、$n,m\\ge0$ 为整数，$\\alpha,\\beta\\in M_d(\\mathbb C)$ 为厄米矩阵。令 $\\mathcal W_{n,m}$ 为含有 $n$ 个第一种字母与 $m$ 个第二种字母的全部有序字，$w(X,Y)$ 表示按字母顺序相乘所得的矩阵，并记\n$$\nA_{n,m}(X,Y)=\\binom{n+m}{m}^{-1}\\sum_{w\\in\\mathcal W_{n,m}}\\operatorname{Tr}(w(X,Y))\n$$\n对所有上述参数和矩阵，下式是否成立？\n$$\nA_{n,m}(e^\\alpha,e^\\beta)\\ge\\operatorname{Tr}e^{n\\alpha+m\\beta}\n$$\n其中 $e^X$ 为矩阵指数。允许某种字母不出现，空字的乘积取单位矩阵。\n\n这里的迹是通常的矩阵迹。倒转一个字会把对应的矩阵乘积变为其共轭转置，并置换字的集合，所以平均迹为实数。厄米矩阵 $n\\alpha+m\\beta$ 的指数的迹也是实数。\n\nHägele 提出的精细猜想列为开放量子问题集第 40 题。这里的指数下界在 $n=m=1$ 时就是 Golden–Thompson 不等式，也为 Bessis–Moussa–Villani 迹多项式中作为系数出现的有序字迹和给出定量下界。论文证明了三类情形，即任意维数下的 $\\min(n,m)\\le 2$，任意重数下的 $d\\le 2$，以及 $d=3$ 且 $n+m\\le 7$。完整范围的证明或一个反例均可回答本题。",
+      "title": "Hägele 的精细 Bessis–Moussa–Villani 指数迹下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-211229-F395-HageleRefinedBMVExponentialTraceLowerBound",
+  "review_scope": {
+    "boundary_cases": "Either or both counts may vanish. The empty word and the exponential of zero are the identity. The paper also includes equality in dimension one.",
+    "correspondence": {
+      "conclusion": "The normalized word trace is at least the trace of the exponential of the sum of the exponents weighted by their multiplicities.",
+      "correspondence": "Both traces being compared are real. Multiplication by the positive binomial word count gives exactly the orientation of the Lean comparison.",
+      "definitions": "Take the two matrix exponentials as letters, evaluate each ordered word in letter order, and use the ordinary trace with binomial normalization.",
+      "hypotheses": "The dimension is a positive integer, the two counts are nonnegative integers, and the two same-size complex exponents are Hermitian.",
+      "reviewer": "site-review-aFDJjwA9NwdP_3poh21mfoki5uRlDQj3sg4er-8S8z4",
+      "scope": "The target is the full exponential bound isolated by Hägele. Theorem One proves limited ranges, and Lemma Two gives a sufficient product comparison.",
+      "source_statement": "On page two, Section One, Daniel Hägele restates the lower half of Equation One as a separate open exponential trace bound."
+    },
+    "dependencies": "The file imports Mathlib and defines the ordered words, word evaluation, trace sum, and entrywise series for the matrix exponential.",
+    "domains": "The finite index type represents any positive dimension. Both natural counts vary independently and both common-size complex matrices are Hermitian.",
+    "nonvacuity": "Zero matrices satisfy the Hermitian hypotheses for every allowed dimension and pair of counts. Noncommuting examples are allowed in dimensions of at least two.",
+    "preparer": "site-publication-32109388a7dd08a8171e83dc37d573bc6ce05063",
+    "reviewer": "site-review-aFDJjwA9NwdP_3poh21mfoki5uRlDQj3sg4er-8S8z4",
+    "source_sha256": "136ef2227c4c2047299de2bdd88ec406fe5d0234b5254bf0e74e301690122c8e",
+    "target_digest": "1da2a6c70a00bd74c85654a339bb6b1ab7d6be39b87c04fe88ac350b16d50ec8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "Page 2, Section One, the left side of Equation One and the separately displayed exponential lower bound.",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele proposed the refinement listed as Problem Forty of the Open Quantum Problems collection. Theorem One proves the paper’s stated low-multiplicity and low-dimensional cases. Lemma Two derives the exponential lower bound from the stronger product comparison at the applicable multiplicities.",
+    "revision": "32109388a7dd08a8171e83dc37d573bc6ce05063",
+    "sha256": "136ef2227c4c2047299de2bdd88ec406fe5d0234b5254bf0e74e301690122c8e"
+  },
+  "source_digest": "136ef2227c4c2047299de2bdd88ec406fe5d0234b5254bf0e74e301690122c8e",
+  "sources": {
+    "README.md": {
+      "sha256": "136ef2227c4c2047299de2bdd88ec406fe5d0234b5254bf0e74e301690122c8e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/- Enumerate each ordered word once. The first letter is true. -/\ndef hageleBMVWords : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hageleBMVWords 0 b).map (false :: ·)\n  | a + 1, 0 => (hageleBMVWords a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n      (hageleBMVWords a (b + 1)).map (true :: ·) ++\n        (hageleBMVWords (a + 1) b).map (false :: ·)\n\n/-- Evaluate a word from left to right, with the identity for the empty word. -/\nnoncomputable def hageleBMVEval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hageleBMVEval A B w\n  | false :: w => B * hageleBMVEval A B w\n\n/-- The sum of the real traces of the words with n copies of A and m copies of B. -/\nnoncomputable def hageleBMVTraceSum {d : ℕ}\n    (n m : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((hageleBMVWords n m).map fun w =>\n    (Matrix.trace (hageleBMVEval A B w)).re).sum\n\n/-- The matrix exponential by the entrywise absolutely convergent power series. -/\nnoncomputable def hageleBMVExp {d : ℕ} (X : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  fun i j => ∑' k : ℕ, (X ^ k) i j / (Nat.factorial k : ℂ)\n\n/-- Hägele's exponential trace lower bound L_{n,m}. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d n m : ℕ) (α β : Matrix (Fin d) (Fin d) ℂ),\n    0 < d → α.IsHermitian → β.IsHermitian →\n      (Nat.choose (n + m) m : ℝ) *\n        (Matrix.trace (hageleBMVExp ((n : ℂ) • α + (m : ℂ) • β))).re ≤\n          hageleBMVTraceSum n m (hageleBMVExp α) (hageleBMVExp β)\n",
+    "state": "preparing",
+    "target_digest": "1da2a6c70a00bd74c85654a339bb6b1ab7d6be39b87c04fe88ac350b16d50ec8"
+  },
+  "target_id": "proposition"
+}
